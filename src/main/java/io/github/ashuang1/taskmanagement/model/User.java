@@ -5,11 +5,13 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
 /**
  * Represents a user entity in the application.
  */
 @Entity
+@Table(name = "users")
 public class User {
 
   @Id
@@ -24,6 +26,14 @@ public class User {
 
   @Column(nullable = false)
   private String password;
+
+  protected User() {}
+
+  public User(String name, String email, String password) {
+    this.name = name;
+    this.email = email;
+    this.password = password;
+  }
 
   public Long getId() {
     return id;
